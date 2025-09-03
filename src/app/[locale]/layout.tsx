@@ -1,3 +1,4 @@
+import { VazirmatnFont } from '@/font';
 import { getDirection } from '@/i18n/direction';
 import { routing } from '@/i18n/routing';
 import type { Metadata } from 'next';
@@ -30,7 +31,7 @@ export default async function RootLayout({
       dir={getDirection(locale)}
       className={getDirection(locale)}
     >
-      <body className={`antialiased`}>
+      <body className={VazirmatnFont.className + ` antialiased`}>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

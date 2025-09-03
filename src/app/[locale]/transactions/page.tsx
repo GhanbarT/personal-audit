@@ -6,9 +6,13 @@ import { EditTransactionDialog } from '@/app/[locale]/transactions/components/di
 import { TransactionList } from '@/app/[locale]/transactions/components/transaction-list';
 import { mockTransactions } from '@/lib/mock-data';
 import type { Transaction } from '@/types/transaction';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 export default function TransactionsPage() {
+  // TODO: use 'getTranslations' for server component
+  const t = useTranslations('transactions');
+
   // TODO: replace mock data with and local api route call
   const [transactions, setTransactions] =
     useState<Transaction[]>(mockTransactions);
@@ -42,10 +46,8 @@ export default function TransactionsPage() {
     <div className="bg-background min-h-screen">
       <header className="bg-primary text-primary-foreground px-4 py-6">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-3xl font-bold text-balance">Personal Audit</h1>
-          <p className="text-primary-foreground/80 mt-2">
-            Track and manage your financial transactions
-          </p>
+          <h1 className="text-3xl font-bold text-balance">{t('title')}</h1>
+          <p className="text-primary-foreground/80 mt-2">{t('subtitle')}</p>
         </div>
       </header>
 
