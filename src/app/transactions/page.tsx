@@ -1,6 +1,7 @@
 'use client';
 
 import { AddTransactionDialog } from '@/app/transactions/components/dialogs/add-transaction-dialog';
+import { DeleteTransactionDialog } from '@/app/transactions/components/dialogs/delete-transaction-dialog';
 import { EditTransactionDialog } from '@/app/transactions/components/dialogs/edit-transaction-dialog';
 import { TransactionList } from '@/app/transactions/components/transaction-list';
 import { mockTransactions } from '@/lib/mock-data';
@@ -15,6 +16,9 @@ export default function HomePage() {
   // TODO: use nuqs (QueryState) for get editing transaction id and get transaction from transactions
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
+  // TODO: use nuqs (QueryState) for get deleting transaction id and remove transaction from transactions
+  const [deletingTransaction, setDeletingTransaction] =
+    useState<Transaction | null>(null);
 
   const handleAddTransaction = (transaction: Transaction) => {
     setTransactions((prev) => [...prev, transaction]);
@@ -27,6 +31,11 @@ export default function HomePage() {
       ),
     );
     setEditingTransaction(null);
+  };
+
+  const handleDeleteTransaction = (id: number) => {
+    setTransactions((prev) => prev.filter((t) => t.id !== id));
+    setDeletingTransaction(null);
   };
 
   return (
@@ -45,7 +54,7 @@ export default function HomePage() {
           transactions={transactions}
           onAdd={() => setIsAddDialogOpen(true)}
           onEdit={setEditingTransaction}
-          onDelete={() => {}}
+          onDelete={setDeletingTransaction}
         />
       </main>
 
@@ -59,6 +68,12 @@ export default function HomePage() {
         transaction={editingTransaction}
         onEdit={handleEditTransaction}
         onClose={() => setEditingTransaction(null)}
+      />
+
+      <DeleteTransactionDialog
+        transaction={deletingTransaction}
+        onDelete={handleDeleteTransaction}
+        onClose={() => setDeletingTransaction(null)}
       />
     </div>
   );
