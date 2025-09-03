@@ -3,7 +3,7 @@
 import {
   Step1CategorySelect,
   Step2TransactionDetails,
-} from '@/app/transactions/components/dialogs/add-transaction-steps';
+} from '@/app/[locale]/transactions/components/dialogs/add-transaction-steps';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

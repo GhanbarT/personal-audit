@@ -1,7 +1,7 @@
 'use client';
 
-import { formatAmount } from '@/app/transactions/functions/format-amount';
-import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
+import { formatAmount } from '@/app/[locale]/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/[locale]/transactions/functions/get-category-color';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {

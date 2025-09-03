@@ -1,4 +1,4 @@
-import { TransactionRow } from '@/app/transactions/components/transaction-row'; // Make sure the import path is correct
+import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row'; // Make sure the import path is correct
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';

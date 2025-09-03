@@ -1,14 +1,14 @@
 'use client';
 
-import { AddTransactionDialog } from '@/app/transactions/components/dialogs/add-transaction-dialog';
-import { DeleteTransactionDialog } from '@/app/transactions/components/dialogs/delete-transaction-dialog';
-import { EditTransactionDialog } from '@/app/transactions/components/dialogs/edit-transaction-dialog';
-import { TransactionList } from '@/app/transactions/components/transaction-list';
+import { AddTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/add-transaction-dialog';
+import { DeleteTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/delete-transaction-dialog';
+import { EditTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/edit-transaction-dialog';
+import { TransactionList } from '@/app/[locale]/transactions/components/transaction-list';
 import { mockTransactions } from '@/lib/mock-data';
 import type { Transaction } from '@/types/transaction';
 import { useState } from 'react';
 
-export default function HomePage() {
+export default function TransactionsPage() {
   // TODO: replace mock data with and local api route call
   const [transactions, setTransactions] =
     useState<Transaction[]>(mockTransactions);
