@@ -1,4 +1,5 @@
-import { getCategoryColor } from '@/app/transactions/components/get-category-color';
+import { formatAmount } from '@/app/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';
@@ -13,13 +14,6 @@ export function TransactionRow({
   onEdit,
   onDelete,
 }: TransactionRowProps) {
-  const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(amount);
-  };
-
   return (
     <div className="border-border/50 hover:bg-secondary/50 grid grid-cols-12 gap-4 rounded-lg border-b px-2 py-3 transition-colors">
       <div className="col-span-1 flex items-center">

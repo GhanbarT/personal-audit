@@ -1,6 +1,7 @@
 'use client';
 
-import { getCategoryColor } from '@/app/transactions/components/get-category-color';
+import { formatAmount } from '@/app/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,13 +30,6 @@ export function DeleteTransactionDialog({
     onDelete(transaction.id);
   };
 
-  const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(amount);
-  };
-
   if (!transaction) return null;
 
   return (
@@ -57,7 +51,6 @@ export function DeleteTransactionDialog({
             </AlertDescription>
           </Alert>
 
-          {/* Transaction details to be deleted */}
           <div className="bg-secondary/50 border-destructive/20 space-y-4 rounded-lg border p-4">
             <h3 className="text-muted-foreground text-sm font-medium">
               Transaction to be deleted:

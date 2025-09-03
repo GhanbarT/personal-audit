@@ -1,5 +1,7 @@
 'use client';
 
+import { formatAmount } from '@/app/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { Transaction } from '@/types/transaction';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -40,10 +43,11 @@ export function EditTransactionDialog({
     },
   });
 
-  // Reset form when transaction changes
-  if (transaction && form.getValues().active !== transaction.active) {
-    form.reset({ active: transaction.active });
-  }
+  useEffect(() => {
+    if (transaction) {
+      form.reset({ active: transaction.active });
+    }
+  }, [transaction, form.reset, form]);
 
   const handleSubmit = (data: EditData) => {
     if (!transaction) return;
@@ -54,26 +58,7 @@ export function EditTransactionDialog({
     };
 
     onEdit(updatedTransaction);
-  };
-
-  const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(amount);
-  };
-
-  const getCategoryColor = (category: string) => {
-    const colors = {
-      Health: 'bg-chart-3 text-white',
-      Car: 'bg-chart-1 text-white',
-      Food: 'bg-chart-4 text-white',
-      Entertainment: 'bg-chart-5 text-white',
-    };
-    return (
-      colors[category as keyof typeof colors] ||
-      'bg-muted text-muted-foreground'
-    );
+    onClose();
   };
 
   if (!transaction) return null;
@@ -86,7 +71,6 @@ export function EditTransactionDialog({
         </DialogHeader>
 
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
-          {/* Read-only transaction details */}
           <div className="bg-secondary/50 space-y-4 rounded-lg p-4">
             <h3 className="text-muted-foreground text-sm font-medium">
               Transaction Details
@@ -121,15 +105,14 @@ export function EditTransactionDialog({
             </div>
           </div>
 
-          {/* Editable active status */}
           <div className="space-y-4">
             <div className="space-y-3">
               <Label className="text-sm font-medium">Status *</Label>
               <RadioGroup
-                value={form.watch('active').toString()}
-                onValueChange={(value) =>
-                  form.setValue('active', value === 'true')
-                }
+                value={form.watch('active') ? 'true' : 'false'}
+                onValueChange={(value) => {
+                  form.setValue('active', value === 'true');
+                }}
                 className="flex gap-6"
               >
                 <div className="flex items-center space-x-2">
@@ -145,13 +128,6 @@ export function EditTransactionDialog({
                   </Label>
                 </div>
               </RadioGroup>
-            </div>
-
-            <div className="text-muted-foreground bg-muted/30 rounded-md p-3 text-xs">
-              <p>
-                Note: Only the status can be modified. All other transaction
-                details are read-only.
-              </p>
             </div>
           </div>
 
