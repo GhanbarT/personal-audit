@@ -1,19 +1,32 @@
 'use client';
 
 import { AddTransactionDialog } from '@/app/transactions/components/dialogs/add-transaction-dialog';
+import { EditTransactionDialog } from '@/app/transactions/components/dialogs/edit-transaction-dialog';
 import { TransactionList } from '@/app/transactions/components/transaction-list';
 import { mockTransactions } from '@/lib/mock-data';
 import type { Transaction } from '@/types/transaction';
 import { useState } from 'react';
 
 export default function HomePage() {
+  // TODO: replace mock data with and local api route call
   const [transactions, setTransactions] =
     useState<Transaction[]>(mockTransactions);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  // TODO: use nuqs (QueryState) for get editing transaction id and get transaction from transactions
+  const [editingTransaction, setEditingTransaction] =
+    useState<Transaction | null>(null);
 
   const handleAddTransaction = (transaction: Transaction) => {
     setTransactions((prev) => [...prev, transaction]);
     setIsAddDialogOpen(false);
+  };
+  const handleEditTransaction = (updatedTransaction: Transaction) => {
+    setTransactions((prev) =>
+      prev.map((t) =>
+        t.id === updatedTransaction.id ? updatedTransaction : t,
+      ),
+    );
+    setEditingTransaction(null);
   };
 
   return (
@@ -31,7 +44,7 @@ export default function HomePage() {
         <TransactionList
           transactions={transactions}
           onAdd={() => setIsAddDialogOpen(true)}
-          onEdit={() => {}}
+          onEdit={setEditingTransaction}
           onDelete={() => {}}
         />
       </main>
@@ -40,6 +53,12 @@ export default function HomePage() {
         open={isAddDialogOpen}
         onOpenChange={setIsAddDialogOpen}
         onAdd={handleAddTransaction}
+      />
+
+      <EditTransactionDialog
+        transaction={editingTransaction}
+        onEdit={handleEditTransaction}
+        onClose={() => setEditingTransaction(null)}
       />
     </div>
   );
