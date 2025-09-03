@@ -1,0 +1,112 @@
+'use client';
+
+import {
+  Step1CategorySelect,
+  Step2TransactionDetails,
+} from '@/app/transactions/components/dialogs/add-transaction-steps';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { getNextId } from '@/lib/mock-data';
+import type { Category, Transaction } from '@/types/transaction';
+import { ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+
+interface AddTransactionDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onAdd: (transaction: Transaction) => void;
+}
+
+export function AddTransactionDialog({
+  open,
+  onOpenChange,
+  onAdd,
+}: AddTransactionDialogProps) {
+  const [currentStep, setCurrentStep] = useState<1 | 2>(1);
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
+    null,
+  );
+  const [categoryError, setCategoryError] = useState<string | null>(null);
+
+  const handleCategorySelect = (category: Category) => {
+    setSelectedCategory(category);
+    setCategoryError(null);
+    setCurrentStep(2);
+  };
+
+  const handleStep2Submit = (data: { amount: number; title: string }) => {
+    if (!selectedCategory) return;
+    const newTransaction: Transaction = {
+      id: getNextId(),
+      amount: data.amount,
+      title: data.title,
+      category: selectedCategory,
+      active: true,
+    };
+    onAdd(newTransaction);
+    handleClose();
+  };
+
+  const handleClose = () => {
+    setCurrentStep(1);
+    setSelectedCategory(null);
+    setCategoryError(null);
+    onOpenChange(false);
+  };
+
+  const handleBackToStep1 = () => {
+    setCurrentStep(1);
+    setSelectedCategory(null);
+    setCategoryError(null);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleClose}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            {currentStep === 2 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleBackToStep1}
+                className="h-6 w-6 p-0"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span className="sr-only">Back to category selection</span>
+              </Button>
+            )}
+            Add New Transaction - Step {currentStep} of 2
+          </DialogTitle>
+        </DialogHeader>
+        {currentStep === 1 && (
+          <Step1CategorySelect
+            onCategorySelect={handleCategorySelect}
+            error={categoryError || undefined}
+          />
+        )}
+        {currentStep === 2 && selectedCategory && (
+          <>
+            <div className="space-y-2">
+              <p className="text-muted-foreground text-sm">
+                Category:{' '}
+                <span className="text-foreground font-medium">
+                  {selectedCategory}
+                </span>
+              </p>
+            </div>
+            <Step2TransactionDetails
+              onSubmit={handleStep2Submit}
+              onBack={handleBackToStep1}
+            />
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
