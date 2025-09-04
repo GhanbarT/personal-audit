@@ -1,3 +1,5 @@
+import { ThemeProvider } from '@/components/theme-provider';
+import { AppHeader } from '@/components/app-header';
 import { VazirmatnFont } from '@/font';
 import { getDirection } from '@/i18n/direction';
 import { routing } from '@/i18n/routing';
@@ -30,9 +32,20 @@ export default async function RootLayout({
       lang={locale}
       dir={getDirection(locale)}
       className={getDirection(locale)}
+      suppressHydrationWarning
     >
-      <body className={VazirmatnFont.className + ` mx-0! antialiased`}>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <body className={VazirmatnFont.className + ` antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <NextIntlClientProvider>
+            <AppHeader />
+            {children}
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
