@@ -1,4 +1,5 @@
-import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row'; // Make sure the import path is correct
+import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row';
+import { RippleButton } from '@/components/animate-ui/buttons/ripple'; // Make sure the import path is correct
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';
@@ -26,13 +27,13 @@ export function TransactionList({
             {t('subtitle')}
           </p>
         </div>
-        <Button
+        <RippleButton
           onClick={onAdd}
           className="bg-accent hover:bg-accent/90 text-accent-foreground"
         >
           <Plus className="mr-2 h-4 w-4" />
           {t('add')}
-        </Button>
+        </RippleButton>
       </div>
 
       <Card>

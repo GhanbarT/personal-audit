@@ -2,6 +2,7 @@
   "transactions": {
     "title": "حسابرسی شخصی",
     "subtitle": "تراکنش‌های مالی خود را پیگیری و مدیریت کنید",
+    "language": "زبان",
     "categories": {
       "car": "ماشین",
       "health": "سلامتی",

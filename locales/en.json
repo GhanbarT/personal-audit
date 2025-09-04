@@ -2,6 +2,7 @@
   "transactions": {
     "title": "Personal Audit",
     "subtitle": "Track and manage your financial transactions",
+    "language": "Language",
     "categories": {
       "car": "Car",
       "health": "Health",

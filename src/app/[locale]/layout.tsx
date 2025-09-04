@@ -31,7 +31,7 @@ export default async function RootLayout({
       dir={getDirection(locale)}
       className={getDirection(locale)}
     >
-      <body className={VazirmatnFont.className + ` antialiased`}>
+      <body className={VazirmatnFont.className + ` mx-0! antialiased`}>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
