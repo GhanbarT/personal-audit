@@ -1,8 +1,17 @@
 {
-  "transactions": {
+  "header": {
     "title": "حسابرسی شخصی",
     "subtitle": "تراکنش‌های مالی خود را پیگیری و مدیریت کنید",
     "language": "زبان",
+    "languageAria": "زبان",
+    "english": "English",
+    "farsi": "فارسی",
+    "themeAria": "پوسته",
+    "light": "روشن",
+    "dark": "تیره",
+    "system": "سیستم"
+  },
+  "transactions": {
     "categories": {
       "car": "ماشین",
       "health": "سلامتی",
