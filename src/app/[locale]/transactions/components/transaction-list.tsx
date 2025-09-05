@@ -23,9 +23,7 @@ export function TransactionList({
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-foreground text-2xl font-bold">{t('title')}</h2>
-          <p className="text-muted-foreground">
-            {t('subtitle')}
-          </p>
+          <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
         <RippleButton
           onClick={onAdd}
