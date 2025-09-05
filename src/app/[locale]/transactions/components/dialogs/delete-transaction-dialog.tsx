@@ -1,7 +1,7 @@
 'use client';
 
-import { formatAmount } from '@/app/transactions/functions/format-amount';
-import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
+import { formatAmount } from '@/app/[locale]/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/[locale]/transactions/functions/get-category-color';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import type { Transaction } from '@/types/transaction';
 import { AlertTriangle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface DeleteTransactionDialogProps {
   transaction: Transaction | null;
@@ -25,6 +26,8 @@ export function DeleteTransactionDialog({
   onDelete,
   onClose,
 }: DeleteTransactionDialogProps) {
+  const t = useTranslations('transactions.deleteDialog');
+
   const handleConfirmDelete = () => {
     if (!transaction) return;
     onDelete(transaction.id);
@@ -38,60 +41,59 @@ export function DeleteTransactionDialog({
         <DialogHeader>
           <DialogTitle className="text-destructive flex items-center gap-2">
             <AlertTriangle className="h-5 w-5" />
-            Delete Transaction
+            {t('title')}
           </DialogTitle>
         </DialogHeader>
-
         <div className="space-y-6">
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
             <AlertDescription>
-              This action cannot be undone. The transaction will be permanently
-              deleted from your records.
+              {t('warningTitle')} {t('warningDesc')}
             </AlertDescription>
           </Alert>
-
           <div className="bg-secondary/50 border-destructive/20 space-y-4 rounded-lg border p-4">
             <h3 className="text-muted-foreground text-sm font-medium">
-              Transaction to be deleted:
+              {t('toBeDeleted')}
             </h3>
-
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">ID:</span>
+                <span className="text-muted-foreground text-sm">{t('id')}</span>
                 <span className="font-mono text-sm">#{transaction.id}</span>
               </div>
-
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">Title:</span>
+                <span className="text-muted-foreground text-sm">
+                  {t('titleCol')}
+                </span>
                 <span className="text-sm font-medium text-pretty">
                   {transaction.title}
                 </span>
               </div>
-
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">Amount:</span>
+                <span className="text-muted-foreground text-sm">
+                  {t('amount')}
+                </span>
                 <span className="text-sm font-semibold">
                   {formatAmount(transaction.amount)}
                 </span>
               </div>
-
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">Category:</span>
+                <span className="text-muted-foreground text-sm">
+                  {t('category')}
+                </span>
                 <Badge className={getCategoryColor(transaction.category)}>
                   {transaction.category}
                 </Badge>
               </div>
-
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">Status:</span>
+                <span className="text-muted-foreground text-sm">
+                  {t('status')}
+                </span>
                 <Badge variant={transaction.active ? 'default' : 'secondary'}>
-                  {transaction.active ? 'Active' : 'Inactive'}
+                  {transaction.active ? t('active') : t('inactive')}
                 </Badge>
               </div>
             </div>
           </div>
-
           <div className="flex gap-3 pt-4">
             <Button
               type="button"
@@ -99,7 +101,7 @@ export function DeleteTransactionDialog({
               onClick={onClose}
               className="flex-1 bg-transparent"
             >
-              Cancel
+              {t('cancel')}
             </Button>
             <Button
               type="button"
@@ -107,7 +109,7 @@ export function DeleteTransactionDialog({
               onClick={handleConfirmDelete}
               className="bg-destructive hover:bg-destructive/90 text-destructive-foreground flex-1"
             >
-              Delete Transaction
+              {t('confirm')}
             </Button>
           </div>
         </div>

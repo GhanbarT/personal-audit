@@ -1,9 +1,10 @@
-import { formatAmount } from '@/app/transactions/functions/format-amount';
-import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
+import { formatAmount } from '@/app/[locale]/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/[locale]/transactions/functions/get-category-color';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';
 import { Edit, Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface TransactionRowProps extends TransactionEventHandlers {
   transaction: Transaction;
@@ -14,6 +15,8 @@ export function TransactionRow({
   onEdit,
   onDelete,
 }: TransactionRowProps) {
+  const t = useTranslations('transactions.list.row');
+  const tCategory = useTranslations('transactions.categories');
   return (
     <div className="border-border/50 hover:bg-secondary/50 grid grid-cols-12 gap-4 rounded-lg border-b px-2 py-3 transition-colors">
       <div className="col-span-1 flex items-center">
@@ -30,7 +33,7 @@ export function TransactionRow({
 
       <div className="col-span-2 flex items-center">
         <Badge className={getCategoryColor(transaction.category)}>
-          {transaction.category}
+          {tCategory(`${transaction.category}`.toLowerCase())}
         </Badge>
       </div>
 
@@ -42,7 +45,7 @@ export function TransactionRow({
 
       <div className="col-span-2 flex items-center">
         <Badge variant={transaction.active ? 'default' : 'secondary'}>
-          {transaction.active ? 'Active' : 'Inactive'}
+          {transaction.active ? t('active') : t('inactive')}
         </Badge>
       </div>
 
@@ -54,7 +57,7 @@ export function TransactionRow({
           className="h-8 w-8 p-0"
         >
           <Edit className="h-3 w-3" />
-          <span className="sr-only">Edit transaction</span>
+          <span className="sr-only">{t('edit')}</span>
         </Button>
         <Button
           size="sm"
@@ -63,7 +66,7 @@ export function TransactionRow({
           className="text-destructive hover:text-destructive-foreground hover:bg-destructive h-8 w-8 p-0"
         >
           <Trash2 className="h-3 w-3" />
-          <span className="sr-only">Delete transaction</span>
+          <span className="sr-only">{t('delete')}</span>
         </Button>
       </div>
     </div>

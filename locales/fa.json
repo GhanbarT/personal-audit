@@ -1,0 +1,79 @@
+{
+  "transactions": {
+    "title": "حسابرسی شخصی",
+    "subtitle": "تراکنش‌های مالی خود را پیگیری و مدیریت کنید",
+    "language": "زبان",
+    "categories": {
+      "car": "ماشین",
+      "health": "سلامتی",
+      "entertainment": "تفریح",
+      "food": "خوراکی"
+    },
+    "list": {
+      "title": "تراکنش‌ها",
+      "subtitle": "تراکنش‌های مالی خود را مدیریت کنید",
+      "add": "افزودن تراکنش",
+      "history": "تاریخچه تراکنش‌ها",
+      "noTransactions": "تراکنشی یافت نشد",
+      "addFirst": "اولین تراکنش خود را اضافه کنید",
+      "id": "شناسه",
+      "titleCol": "عنوان",
+      "category": "دسته‌بندی",
+      "amount": "مبلغ",
+      "status": "وضعیت",
+      "actions": "عملیات",
+      "row": {
+        "active": "فعال",
+        "inactive": "غیرفعال",
+        "edit": "ویرایش تراکنش",
+        "delete": "حذف تراکنش"
+      }
+    },
+    "addDialog": {
+      "step1Title": "انتخاب دسته‌بندی *",
+      "step1Subtitle": "یک دسته‌بندی برای تراکنش خود انتخاب کنید",
+      "backToCategory": "بازگشت به انتخاب دسته‌بندی",
+      "stepTitle": "افزودن تراکنش جدید - مرحله {currentStep} از ۲",
+      "categoryLabel": "دسته‌بندی:",
+      "step2Title": "عنوان *",
+      "step2TitlePlaceholder": "مثلاً خرید مواد غذایی",
+      "step2Amount": "مبلغ *",
+      "step2AmountPlaceholder": "مثلاً ۵۰.۰۰",
+      "step2Back": "بازگشت",
+      "step2Add": "افزودن تراکنش",
+      "categoryError": "لطفاً یک دسته‌بندی انتخاب کنید.",
+      "amountRequired": "مقدار الزامی است",
+      "amountPositive": "مقدار باید بیشتر از صفر باشد",
+      "titleRequired": "عنوان الزامی است",
+      "titleMax": "عنوان باید کمتر از ۱۰۰ کاراکتر باشد"
+    },
+    "deleteDialog": {
+      "title": "حذف تراکنش",
+      "confirm": "حذف تراکنش",
+      "cancel": "انصراف",
+      "warningTitle": "این عملیات غیرقابل بازگشت است.",
+      "warningDesc": "تراکنش برای همیشه از سوابق شما حذف خواهد شد.",
+      "toBeDeleted": "تراکنش برای حذف:",
+      "id": "شناسه:",
+      "titleCol": "عنوان:",
+      "amount": "مبلغ:",
+      "category": "دسته‌بندی:",
+      "status": "وضعیت:",
+      "active": "فعال",
+      "inactive": "غیرفعال"
+    },
+    "editDialog": {
+      "title": "ویرایش تراکنش",
+      "details": "جزئیات تراکنش",
+      "id": "شناسه",
+      "amount": "مبلغ",
+      "titleCol": "عنوان",
+      "category": "دسته‌بندی",
+      "status": "وضعیت *",
+      "active": "فعال",
+      "inactive": "غیرفعال",
+      "cancel": "انصراف",
+      "save": "ذخیره تغییرات"
+    }
+  }
+}

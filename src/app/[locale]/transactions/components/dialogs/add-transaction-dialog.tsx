@@ -3,7 +3,7 @@
 import {
   Step1CategorySelect,
   Step2TransactionDetails,
-} from '@/app/transactions/components/dialogs/add-transaction-steps';
+} from '@/app/[locale]/transactions/components/dialogs/add-transaction-steps';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -14,6 +14,7 @@ import {
 import { getNextId } from '@/lib/mock-data';
 import type { Category, Transaction } from '@/types/transaction';
 import { ArrowLeft } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 interface AddTransactionDialogProps {
@@ -27,6 +28,9 @@ export function AddTransactionDialog({
   onOpenChange,
   onAdd,
 }: AddTransactionDialogProps) {
+  const t = useTranslations('transactions.addDialog');
+  const tCategory = useTranslations('transactions.categories');
+
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(
     null,
@@ -78,25 +82,25 @@ export function AddTransactionDialog({
                 className="h-6 w-6 p-0"
               >
                 <ArrowLeft className="h-4 w-4" />
-                <span className="sr-only">Back to category selection</span>
+                <span className="sr-only">{t('backToCategory')}</span>
               </Button>
             )}
-            Add New Transaction - Step {currentStep} of 2
+            {t('stepTitle', { currentStep })}
           </DialogTitle>
         </DialogHeader>
         {currentStep === 1 && (
           <Step1CategorySelect
             onCategorySelect={handleCategorySelect}
-            error={categoryError || undefined}
+            error={categoryError ? t('categoryError') : undefined}
           />
         )}
         {currentStep === 2 && selectedCategory && (
           <>
             <div className="space-y-2">
               <p className="text-muted-foreground text-sm">
-                Category:{' '}
+                {t('categoryLabel')}{' '}
                 <span className="text-foreground font-medium">
-                  {selectedCategory}
+                  {tCategory(`${selectedCategory}`.toLowerCase())}
                 </span>
               </p>
             </div>

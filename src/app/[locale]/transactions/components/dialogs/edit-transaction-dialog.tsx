@@ -1,7 +1,7 @@
 'use client';
 
-import { formatAmount } from '@/app/transactions/functions/format-amount';
-import { getCategoryColor } from '@/app/transactions/functions/get-category-color';
+import { formatAmount } from '@/app/[locale]/transactions/functions/format-amount';
+import { getCategoryColor } from '@/app/[locale]/transactions/functions/get-category-color';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { Transaction } from '@/types/transaction';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -36,6 +37,9 @@ export function EditTransactionDialog({
   onEdit,
   onClose,
 }: EditTransactionDialogProps) {
+  const t = useTranslations('transactions.editDialog');
+  const tCategory = useTranslations('transactions.categories');
+
   const form = useForm<EditData>({
     resolver: zodResolver(editSchema),
     defaultValues: {
@@ -62,52 +66,53 @@ export function EditTransactionDialog({
   };
 
   if (!transaction) return null;
-
   return (
     <Dialog open={!!transaction} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Edit Transaction</DialogTitle>
+          <DialogTitle>{t('title')}</DialogTitle>
         </DialogHeader>
-
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
           <div className="bg-secondary/50 space-y-4 rounded-lg p-4">
             <h3 className="text-muted-foreground text-sm font-medium">
-              Transaction Details
+              {t('details')}
             </h3>
-
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <Label className="text-muted-foreground text-xs">ID</Label>
+                <Label className="text-muted-foreground text-xs">
+                  {t('id')}
+                </Label>
                 <p className="font-mono text-sm">#{transaction.id}</p>
               </div>
-
               <div className="space-y-1">
-                <Label className="text-muted-foreground text-xs">Amount</Label>
+                <Label className="text-muted-foreground text-xs">
+                  {t('amount')}
+                </Label>
                 <p className="text-sm font-semibold">
                   {formatAmount(transaction.amount)}
                 </p>
               </div>
             </div>
-
             <div className="space-y-1">
-              <Label className="text-muted-foreground text-xs">Title</Label>
+              <Label className="text-muted-foreground text-xs">
+                {t('titleCol')}
+              </Label>
               <p className="text-sm text-pretty">{transaction.title}</p>
             </div>
-
             <div className="space-y-1">
-              <Label className="text-muted-foreground text-xs">Category</Label>
+              <Label className="text-muted-foreground text-xs">
+                {t('category')}
+              </Label>
               <div>
                 <Badge className={getCategoryColor(transaction.category)}>
-                  {transaction.category}
+                  {tCategory(`${transaction.category}`.toLowerCase())}
                 </Badge>
               </div>
             </div>
           </div>
-
           <div className="space-y-4">
             <div className="space-y-3">
-              <Label className="text-sm font-medium">Status *</Label>
+              <Label className="text-sm font-medium">{t('status')}</Label>
               <RadioGroup
                 value={form.watch('active') ? 'true' : 'false'}
                 onValueChange={(value) => {
@@ -118,19 +123,18 @@ export function EditTransactionDialog({
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="true" id="active" />
                   <Label htmlFor="active" className="cursor-pointer text-sm">
-                    Active
+                    {t('active')}
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="false" id="inactive" />
                   <Label htmlFor="inactive" className="cursor-pointer text-sm">
-                    Inactive
+                    {t('inactive')}
                   </Label>
                 </div>
               </RadioGroup>
             </div>
           </div>
-
           <div className="flex gap-3 pt-4">
             <Button
               type="button"
@@ -138,13 +142,13 @@ export function EditTransactionDialog({
               onClick={onClose}
               className="flex-1 bg-transparent"
             >
-              Cancel
+              {t('cancel')}
             </Button>
             <Button
               type="submit"
               className="bg-accent hover:bg-accent/90 text-accent-foreground flex-1"
             >
-              Save Changes
+              {t('save')}
             </Button>
           </div>
         </form>

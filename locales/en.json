@@ -1,0 +1,79 @@
+{
+  "transactions": {
+    "title": "Personal Audit",
+    "subtitle": "Track and manage your financial transactions",
+    "language": "Language",
+    "categories": {
+      "car": "Car",
+      "health": "Health",
+      "entertainment": "Entertainment",
+      "food": "Food"
+    },
+    "list": {
+      "title": "Transactions",
+      "subtitle": "Manage your financial transactions",
+      "add": "Add Transaction",
+      "history": "Transaction History",
+      "noTransactions": "No transactions found",
+      "addFirst": "Add your first transaction",
+      "id": "ID",
+      "titleCol": "Title",
+      "category": "Category",
+      "amount": "Amount",
+      "status": "Status",
+      "actions": "Actions",
+      "row": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "edit": "Edit transaction",
+        "delete": "Delete transaction"
+      }
+    },
+    "addDialog": {
+      "step1Title": "Select Category *",
+      "step1Subtitle": "Choose a category for your transaction",
+      "backToCategory": "Back to category selection",
+      "stepTitle": "Add New Transaction - Step {currentStep} of 2",
+      "categoryLabel": "Category:",
+      "step2Title": "Title *",
+      "step2TitlePlaceholder": "e.g. Grocery shopping",
+      "step2Amount": "Amount *",
+      "step2AmountPlaceholder": "e.g. 50.00",
+      "step2Back": "Back",
+      "step2Add": "Add Transaction",
+      "categoryError": "Please select a category.",
+      "amountRequired": "Amount is required",
+      "amountPositive": "Amount must be greater than 0",
+      "titleRequired": "Title is required",
+      "titleMax": "Title must be less than 100 characters"
+    },
+    "deleteDialog": {
+      "title": "Delete Transaction",
+      "confirm": "Delete Transaction",
+      "cancel": "Cancel",
+      "warningTitle": "This action cannot be undone.",
+      "warningDesc": "The transaction will be permanently deleted from your records.",
+      "toBeDeleted": "Transaction to be deleted:",
+      "id": "ID:",
+      "titleCol": "Title:",
+      "amount": "Amount:",
+      "category": "Category:",
+      "status": "Status:",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "editDialog": {
+      "title": "Edit Transaction",
+      "details": "Transaction Details",
+      "id": "ID",
+      "amount": "Amount",
+      "titleCol": "Title",
+      "category": "Category",
+      "status": "Status *",
+      "active": "Active",
+      "inactive": "Inactive",
+      "cancel": "Cancel",
+      "save": "Save Changes"
+    }
+  }
+}
