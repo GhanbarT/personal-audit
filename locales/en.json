@@ -1,8 +1,17 @@
 {
-  "transactions": {
+  "header": {
     "title": "Personal Audit",
     "subtitle": "Track and manage your financial transactions",
     "language": "Language",
+    "languageAria": "Language",
+    "english": "English",
+    "farsi": "فارسی",
+    "themeAria": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "transactions": {
     "categories": {
       "car": "Car",
       "health": "Health",
