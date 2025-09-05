@@ -1,23 +1,44 @@
+'use client';
+
+import { use, useState } from 'react';
 import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row';
-import { RippleButton } from '@/components/animate-ui/buttons/ripple'; // Make sure the import path is correct
+import { RippleButton } from '@/components/animate-ui/buttons/ripple';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Transaction, TransactionEventHandlers } from '@/types/transaction';
+import { AddTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/add-transaction-dialog';
+import { EditTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/edit-transaction-dialog';
+import { DeleteTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/delete-transaction-dialog';
+import { Transaction } from '@/types/transaction';
 import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-interface TransactionListProps extends TransactionEventHandlers {
-  transactions: Transaction[];
-  onAdd: () => void;
+interface TransactionListProps {
+  transactionsPromise: Promise<Transaction[]>;
 }
 
-export function TransactionList({
-  transactions,
-  onAdd,
-  onEdit,
-  onDelete,
-}: TransactionListProps) {
+export function TransactionList({ transactionsPromise }: TransactionListProps) {
   const t = useTranslations('transactions.list');
+  const initialTransactions = use(transactionsPromise);
+  const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
+  const [deletingTransaction, setDeletingTransaction] = useState<Transaction | null>(null);
+
+  const handleAddTransaction = (transaction: Transaction) => {
+    setTransactions((prev) => [...prev, transaction]);
+    setIsAddDialogOpen(false);
+  };
+  const handleEditTransaction = (updatedTransaction: Transaction) => {
+    setTransactions((prev) =>
+      prev.map((t) => (t.id === updatedTransaction.id ? updatedTransaction : t)),
+    );
+    setEditingTransaction(null);
+  };
+  const handleDeleteTransaction = (id: number) => {
+    setTransactions((prev) => prev.filter((t) => t.id !== id));
+    setDeletingTransaction(null);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -26,7 +47,7 @@ export function TransactionList({
           <p className="text-muted-foreground">{t('subtitle')}</p>
         </div>
         <RippleButton
-          onClick={onAdd}
+          onClick={() => setIsAddDialogOpen(true)}
           className="bg-accent hover:bg-accent/90 text-accent-foreground"
         >
           <Plus className="mr-2 h-4 w-4" />
@@ -43,7 +64,7 @@ export function TransactionList({
             <div className="py-8 text-center">
               <p className="text-muted-foreground">{t('noTransactions')}</p>
               <Button
-                onClick={onAdd}
+                onClick={() => setIsAddDialogOpen(true)}
                 variant="outline"
                 className="mt-4 bg-transparent"
               >
@@ -67,14 +88,30 @@ export function TransactionList({
                 <TransactionRow
                   key={transaction.id}
                   transaction={transaction}
-                  onEdit={onEdit}
-                  onDelete={onDelete}
+                  onEdit={setEditingTransaction}
+                  onDelete={setDeletingTransaction}
                 />
               ))}
             </div>
           )}
         </CardContent>
       </Card>
+
+      <AddTransactionDialog
+        open={isAddDialogOpen}
+        onOpenChange={setIsAddDialogOpen}
+        onAdd={handleAddTransaction}
+      />
+      <EditTransactionDialog
+        transaction={editingTransaction}
+        onEdit={handleEditTransaction}
+        onClose={() => setEditingTransaction(null)}
+      />
+      <DeleteTransactionDialog
+        transaction={deletingTransaction}
+        onDelete={handleDeleteTransaction}
+        onClose={() => setDeletingTransaction(null)}
+      />
     </div>
   );
 }
