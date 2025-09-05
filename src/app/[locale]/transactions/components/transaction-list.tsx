@@ -1,16 +1,16 @@
 'use client';
 
-import { use, useState } from 'react';
+import { AddTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/add-transaction-dialog';
+import { DeleteTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/delete-transaction-dialog';
+import { EditTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/edit-transaction-dialog';
 import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row';
 import { RippleButton } from '@/components/animate-ui/buttons/ripple';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AddTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/add-transaction-dialog';
-import { EditTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/edit-transaction-dialog';
-import { DeleteTransactionDialog } from '@/app/[locale]/transactions/components/dialogs/delete-transaction-dialog';
 import { Transaction } from '@/types/transaction';
 import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { use, useState } from 'react';
 
 interface TransactionListProps {
   transactionsPromise: Promise<Transaction[]>;
@@ -19,10 +19,15 @@ interface TransactionListProps {
 export function TransactionList({ transactionsPromise }: TransactionListProps) {
   const t = useTranslations('transactions.list');
   const initialTransactions = use(transactionsPromise);
-  const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
+  const [transactions, setTransactions] =
+    useState<Transaction[]>(initialTransactions);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
-  const [deletingTransaction, setDeletingTransaction] = useState<Transaction | null>(null);
+  // TODO: use nuqs (QueryState) for get editing transaction id and edit transaction from transactions
+  const [editingTransaction, setEditingTransaction] =
+    useState<Transaction | null>(null);
+  // TODO: use nuqs (QueryState) for get deleting transaction id and remove transaction from transactions
+  const [deletingTransaction, setDeletingTransaction] =
+    useState<Transaction | null>(null);
 
   const handleAddTransaction = (transaction: Transaction) => {
     setTransactions((prev) => [...prev, transaction]);
@@ -30,7 +35,9 @@ export function TransactionList({ transactionsPromise }: TransactionListProps) {
   };
   const handleEditTransaction = (updatedTransaction: Transaction) => {
     setTransactions((prev) =>
-      prev.map((t) => (t.id === updatedTransaction.id ? updatedTransaction : t)),
+      prev.map((t) =>
+        t.id === updatedTransaction.id ? updatedTransaction : t,
+      ),
     );
     setEditingTransaction(null);
   };

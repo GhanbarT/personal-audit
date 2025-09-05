@@ -6,6 +6,6 @@ function delay(ms: number) {
 }
 
 export async function GET() {
-  await delay(400);
+  await delay(300);
   return NextResponse.json(mockTransactions);
 }
