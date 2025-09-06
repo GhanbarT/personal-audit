@@ -31,7 +31,7 @@ export function AppHeader() {
     <header className="border-primary/30 bg-primary/30 sticky top-2 z-50 mx-auto mb-4 flex w-full items-center justify-between gap-4 rounded-xl border p-2 px-4 backdrop-blur-md">
       <div className="max-w-6xl">
         <h1 className="text-3xl font-bold text-balance">{t('title')}</h1>
-        <p className="text-primary-foreground/80 mt-2">{t('subtitle')}</p>
+        {/*<p className="text-primary-foreground/80 mt-2">{t('subtitle')}</p>*/}
       </div>
       <div className="flex items-center gap-2">
         {/* Language Dropdown Menu */}
