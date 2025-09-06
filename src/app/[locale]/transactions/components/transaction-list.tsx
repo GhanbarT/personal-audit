@@ -3,7 +3,7 @@ import { RippleButton } from '@/components/animate-ui/buttons/ripple'; // Make s
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';
-import { Plus } from 'lucide-react';
+import { Inbox, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 
@@ -17,8 +17,6 @@ function TransactionTableCard({
   className,
   ...rest
 }: {
-  transactions: Transaction[];
-  onAdd: () => void;
   children: React.ReactNode;
 } & React.ComponentProps<typeof Card>) {
   const t = useTranslations('transactions.list');
@@ -40,6 +38,24 @@ export function TransactionList({
 }: TransactionListProps) {
   const t = useTranslations('transactions.list');
   const [showTableOnMobile, setShowTableOnMobile] = useState(true);
+
+  if (transactions.length === 0) {
+    return (
+      <TransactionTableCard>
+        <div className="flex flex-col items-center justify-center py-16">
+          <Inbox className="text-muted-foreground mb-4 h-12 w-12" />
+          <h3 className="text-muted-foreground mb-2 text-xl font-semibold">
+            {t('emptyTitle')}
+          </h3>
+          <p className="text-muted-foreground mb-4">{t('emptyDescription')}</p>
+          <RippleButton onClick={onAdd} variant="default">
+            <Plus className="mr-2 h-4 w-4" />
+            {t('addFirst')}
+          </RippleButton>
+        </div>
+      </TransactionTableCard>
+    );
+  }
 
   const tableHeader = (
     <div className="border-border text-muted-foreground grid grid-cols-12 gap-4 border-b pb-2 text-sm font-medium">
@@ -92,11 +108,12 @@ export function TransactionList({
           {showTableOnMobile ? t('showTableMode') : t('showCardMode')}
         </label>
       </div>
+
       <section>
         {/* Small screens */}
         <div className="block md:hidden">
           {showTableOnMobile ? (
-            <TransactionTableCard transactions={transactions} onAdd={onAdd}>
+            <TransactionTableCard>
               <div className="min-w-[600px] space-y-4">
                 {tableHeader}
                 {renderTransactionRows('table')}
@@ -108,7 +125,7 @@ export function TransactionList({
         </div>
         {/* Medium and up */}
         <div className="hidden md:block">
-          <TransactionTableCard transactions={transactions} onAdd={onAdd}>
+          <TransactionTableCard>
             <div className="min-w-[600px] space-y-4">
               {tableHeader}
               {renderTransactionRows('table')}
