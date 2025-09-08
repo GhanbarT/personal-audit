@@ -110,7 +110,7 @@ export function TransactionRow({
           size="sm"
           variant="outline"
           onClick={() => onDelete(transaction)}
-          className="text-destructive hover:text-destructive-foreground hover:bg-destructive h-8 w-8 p-0"
+          className="text-destructive hover:text-foreground hover:bg-destructive h-8 w-8 p-0"
         >
           <Trash2 className="h-3 w-3" />
           <span className="sr-only">{t('delete')}</span>

@@ -1,5 +1,6 @@
 import { TransactionRow } from '@/app/[locale]/transactions/components/transaction-row';
 import { RippleButton } from '@/components/animate-ui/buttons/ripple'; // Make sure the import path is correct
+import { Switch } from '@/components/animate-ui/radix/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Transaction, TransactionEventHandlers } from '@/types/transaction';
@@ -82,7 +83,7 @@ export function TransactionList({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-foreground text-2xl font-bold">{t('title')}</h2>
           <p className="text-muted-foreground">
@@ -91,22 +92,30 @@ export function TransactionList({
         </div>
         <RippleButton
           onClick={onAdd}
-          className="bg-accent hover:bg-accent/90 text-accent-foreground"
+          className="bg-accent hover:bg-accent/90 text-accent-foreground fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full p-0 shadow-2xl drop-shadow-xl md:static md:mr-0 md:inline-flex md:h-auto md:w-auto md:rounded-md md:p-2"
+          aria-label={t('add')}
         >
-          <Plus className="mr-2 h-4 w-4" />
-          {t('add')}
+          <span className="flex h-full w-full items-center justify-center md:hidden">
+            <Plus className="h-6 w-6" />
+          </span>
+          <span className="hidden items-center md:flex">
+            <Plus className="mr-2 h-4 w-4" />
+            {t('add')}
+          </span>
         </RippleButton>
-      </div>
-      <div className="mb-2 flex items-center gap-2 md:hidden">
-        <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
-          <input
-            type="checkbox"
-            checked={showTableOnMobile}
-            onChange={() => setShowTableOnMobile((v) => !v)}
-            className="accent-accent h-4 w-4"
-          />
-          {showTableOnMobile ? t('showTableMode') : t('showCardMode')}
-        </label>
+        <div className="mb-2 flex items-center gap-2 self-end md:hidden">
+          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+            <Switch
+              checked={showTableOnMobile}
+              onCheckedChange={setShowTableOnMobile}
+              id="responsive-table-switch"
+              aria-label={
+                showTableOnMobile ? t('showTableMode') : t('showCardMode')
+              }
+            />
+            {t('showTableMode')}
+          </label>
+        </div>
       </div>
 
       <section>

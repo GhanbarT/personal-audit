@@ -4,13 +4,13 @@ import {
   Step1CategorySelect,
   Step2TransactionDetails,
 } from '@/app/[locale]/transactions/components/dialogs/add-transaction-steps';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from '@/components/animate-ui/radix/dialog';
+import { Button } from '@/components/ui/button';
 import { getNextId } from '@/lib/mock-data';
 import type { Category, Transaction } from '@/types/transaction';
 import { ArrowLeft } from 'lucide-react';
@@ -69,11 +69,17 @@ export function AddTransactionDialog({
     setCategoryError(null);
   };
 
+  const descriptionId = 'add-transaction-dialog-description';
+  // remove close icon
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog
+      open={open}
+      onOpenChange={handleClose}
+      aria-describedby={descriptionId}
+    >
+      <DialogContent className="sm:max-w-md" aria-describedby={descriptionId}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2" id={descriptionId}>
             {currentStep === 2 && (
               <Button
                 variant="ghost"

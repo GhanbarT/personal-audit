@@ -10,7 +10,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from '@/components/animate-ui/radix/dialog';
 import type { Transaction } from '@/types/transaction';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -27,6 +27,7 @@ export function DeleteTransactionDialog({
   onClose,
 }: DeleteTransactionDialogProps) {
   const t = useTranslations('transactions.deleteDialog');
+  const tCategory = useTranslations('transactions.categories');
 
   const handleConfirmDelete = () => {
     if (!transaction) return;
@@ -34,10 +35,17 @@ export function DeleteTransactionDialog({
   };
 
   if (!transaction) return null;
-
+  const descriptionId = 'delete-transaction-dialog-description';
   return (
-    <Dialog open={!!transaction} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog
+      open={!!transaction}
+      onOpenChange={onClose}
+      aria-describedby={descriptionId}
+    >
+      <DialogContent
+        className="sm:max-w-md"
+        aria-describedby={descriptionId}
+      >
         <DialogHeader>
           <DialogTitle className="text-destructive flex items-center gap-2">
             <AlertTriangle className="h-5 w-5" />
@@ -47,7 +55,7 @@ export function DeleteTransactionDialog({
         <div className="space-y-6">
           <Alert variant="destructive">
             <AlertTriangle className="h-4 w-4" />
-            <AlertDescription>
+            <AlertDescription id={descriptionId}>
               {t('warningTitle')} {t('warningDesc')}
             </AlertDescription>
           </Alert>
@@ -81,7 +89,7 @@ export function DeleteTransactionDialog({
                   {t('category')}
                 </span>
                 <Badge className={getCategoryColor(transaction.category)}>
-                  {transaction.category}
+                  {tCategory(`${transaction.category}`.toLowerCase())}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
