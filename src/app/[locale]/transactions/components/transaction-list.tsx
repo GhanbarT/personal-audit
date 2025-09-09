@@ -7,6 +7,7 @@ import { Transaction, TransactionEventHandlers } from '@/types/transaction';
 import { Inbox, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface TransactionListProps extends TransactionEventHandlers {
   transactions: Transaction[];
@@ -70,15 +71,27 @@ export function TransactionList({
   );
 
   function renderTransactionRows(variant: 'table' | 'card' = 'table') {
-    return transactions.map((transaction) => (
-      <TransactionRow
-        key={transaction.id}
-        transaction={transaction}
-        onEdit={onEdit}
-        onDelete={onDelete}
-        variant={variant}
-      />
-    ));
+    return (
+      <AnimatePresence initial={false}>
+        {transactions.map((transaction) => (
+          <motion.div
+            key={transaction.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25 }}
+            layout
+          >
+            <TransactionRow
+              transaction={transaction}
+              onEdit={onEdit}
+              onDelete={onDelete}
+              variant={variant}
+            />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    );
   }
 
   return (
