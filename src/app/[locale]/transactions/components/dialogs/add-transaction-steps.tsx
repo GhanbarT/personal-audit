@@ -2,15 +2,16 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { CATEGORIES, Category } from '@/types/transaction';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  AlertCircle,
-  Car,
-  Clapperboard,
-  Hospital,
-  Utensils,
-} from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -36,28 +37,20 @@ export function Step1CategorySelect({
         </Label>
         <p className="text-muted-foreground text-sm">{t('step1Subtitle')}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        {CATEGORIES.map((category) => (
-          <Button
-            key={category}
-            variant="outline"
-            className="hover:bg-accent hover:text-accent-foreground flex h-16 flex-col items-center justify-center gap-2 bg-transparent transition-colors"
-            onClick={() => onCategorySelect(category)}
-          >
-            <span className="text-7xl">
-              {category === 'Health' && <Hospital className="h-6 w-6" />}
-              {category === 'Car' && <Car className="h-6 w-6" />}
-              {category === 'Food' && <Utensils className="h-6 w-6" />}
-              {category === 'Entertainment' && (
-                <Clapperboard className="h-6 w-6" />
-              )}
-            </span>
-            <span className="text-sm font-medium">
+
+      <Select onValueChange={(value: Category) => onCategorySelect(value)}>
+        <SelectTrigger id="category">
+          <SelectValue placeholder={t('step1SelectPlaceholder')} />
+        </SelectTrigger>
+        <SelectContent>
+          {CATEGORIES.map((category) => (
+            <SelectItem key={category} value={category}>
               {tCategory(`${category}`.toLowerCase())}
-            </span>
-          </Button>
-        ))}
-      </div>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
       {error && (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
@@ -87,17 +80,33 @@ interface Step2TransactionDetailsProps {
 }
 
 export function Step2TransactionDetails({
-  onSubmit,
-  onBack,
-}: Step2TransactionDetailsProps) {
+                                          onSubmit,
+                                          onBack,
+                                        }: Step2TransactionDetailsProps) {
   const t = useTranslations('transactions.addDialog');
 
   const form = useForm<Step2Data>({
     resolver: zodResolver(step2Schema),
   });
+
+  // Helper mapping to keep translation logic clean
+  const errorTranslationMap: { [key: string]: string } = {
+    'Title is required': 'titleRequired',
+    'Title must be less than 100 characters': 'titleMax',
+    'Amount is required': 'amountRequired',
+    'Amount must be greater than 0': 'amountPositive',
+  };
+
+  const getErrorTranslation = (message?: string) => {
+    if (!message) return '';
+    const key = errorTranslationMap[message];
+    return key ? t(key) : message;
+  };
+
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-      <div className="space-y-2">
+    // Adjusted form spacing for a cleaner look
+    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <div className="space-y-1">
         <Label htmlFor="title" className="text-sm font-medium">
           {t('step2Title')}
         </Label>
@@ -106,21 +115,16 @@ export function Step2TransactionDetails({
           {...form.register('title')}
           placeholder={t('step2TitlePlaceholder')}
         />
-        {form.formState.errors.title && (
-          <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription>
-              {form.formState.errors.title.message === 'Title is required'
-                ? t('titleRequired')
-                : form.formState.errors.title.message ===
-                    'Title must be less than 100 characters'
-                  ? t('titleMax')
-                  : form.formState.errors.title.message}
-            </AlertDescription>
-          </Alert>
-        )}
+        <div className="h-5">
+          {form.formState.errors.title && (
+            <p className="text-sm text-destructive">
+              {getErrorTranslation(form.formState.errors.title.message)}
+            </p>
+          )}
+        </div>
       </div>
-      <div className="space-y-2">
+
+      <div className="space-y-1">
         <Label htmlFor="amount" className="text-sm font-medium">
           {t('step2Amount')}
         </Label>
@@ -131,21 +135,16 @@ export function Step2TransactionDetails({
           {...form.register('amount', { valueAsNumber: true })}
           placeholder={t('step2AmountPlaceholder')}
         />
-        {form.formState.errors.amount && (
-          <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription>
-              {form.formState.errors.amount.message === 'Amount is required'
-                ? t('amountRequired')
-                : form.formState.errors.amount.message ===
-                    'Amount must be greater than 0'
-                  ? t('amountPositive')
-                  : form.formState.errors.amount.message}
-            </AlertDescription>
-          </Alert>
-        )}
+        <div className="h-5">
+          {form.formState.errors.amount && (
+            <p className="text-sm text-destructive">
+              {getErrorTranslation(form.formState.errors.amount.message)}
+            </p>
+          )}
+        </div>
       </div>
-      <div className="flex justify-between">
+
+      <div className="flex justify-between pt-2">
         <Button type="button" variant="ghost" onClick={onBack}>
           {t('step2Back')}
         </Button>
