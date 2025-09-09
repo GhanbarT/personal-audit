@@ -28,7 +28,7 @@ export function AppHeader() {
   };
 
   return (
-    <header className="border-primary/30 bg-primary/30 sticky top-2 z-50 mx-auto flex h-18 w-full items-center justify-between gap-4 rounded-xl border p-2 px-4 backdrop-blur-md">
+    <header className="text-white border-primary/30 bg-primary/20 sticky top-2 z-50 mx-auto mb-4 flex w-full items-center justify-between gap-4 rounded-xl border p-2 px-4 backdrop-blur-md">
       <div className="max-w-6xl">
         <h1 className="text-3xl font-bold text-balance">{t('title')}</h1>
         {/*<p className="text-primary-foreground/80 mt-2">{t('subtitle')}</p>*/}

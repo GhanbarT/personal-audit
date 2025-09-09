@@ -2,14 +2,14 @@
 
 import { formatAmount } from '@/app/[locale]/transactions/functions/format-amount';
 import { getCategoryColor } from '@/app/[locale]/transactions/functions/get-category-color';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from '@/components/animate-ui/radix/dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { Transaction } from '@/types/transaction';
@@ -68,15 +68,23 @@ export function EditTransactionDialog({
   };
 
   if (!transaction) return null;
+  const descriptionId = 'edit-transaction-dialog-description';
   return (
-    <Dialog open={!!transaction} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog
+      open={!!transaction}
+      onOpenChange={onClose}
+      aria-describedby={descriptionId}
+    >
+      <DialogContent className="sm:max-w-md" aria-describedby={descriptionId}>
         <DialogHeader>
           <DialogTitle>{t('title')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
           <div className="bg-secondary/50 space-y-4 rounded-lg p-4">
-            <h3 className="text-muted-foreground text-sm font-medium">
+            <h3
+              id={descriptionId}
+              className="text-muted-foreground text-sm font-medium"
+            >
               {t('details')}
             </h3>
             <div className="grid grid-cols-2 gap-4">

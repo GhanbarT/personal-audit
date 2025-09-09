@@ -36,7 +36,11 @@
         "inactive": "Inactive",
         "edit": "Edit transaction",
         "delete": "Delete transaction"
-      }
+      },
+      "emptyTitle": "No transactions yet",
+      "emptyDescription": "You haven't added any transactions. Start by adding your first transaction.",
+      "showTableMode": "Table",
+      "showCardMode": "Card"
     },
     "addDialog": {
       "step1Title": "Select Category *",
