@@ -1,5 +1,6 @@
 import { AppHeader } from '@/components/app-header';
 import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { VazirmatnFont } from '@/font';
 import { getDirection } from '@/i18n/direction';
 import { routing } from '@/i18n/routing';
@@ -45,6 +46,7 @@ export default async function RootLayout({
             <NextIntlClientProvider>
               <AppHeader />
               {children}
+              <Toaster />
             </NextIntlClientProvider>
           </ThemeProvider>
         </div>

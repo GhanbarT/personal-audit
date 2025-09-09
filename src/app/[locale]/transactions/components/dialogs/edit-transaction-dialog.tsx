@@ -17,6 +17,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { z } from 'zod';
 
 // Edit schema - only active status can be changed
@@ -62,6 +63,7 @@ export function EditTransactionDialog({
     };
 
     onEdit(updatedTransaction);
+    toast.success(t('deleteSuccess'));
     onClose();
   };
 

@@ -54,7 +54,8 @@
       "amountRequired": "مقدار الزامی است",
       "amountPositive": "مقدار باید بیشتر از صفر باشد",
       "titleRequired": "عنوان الزامی است",
-      "titleMax": "عنوان باید کمتر از ۱۰۰ کاراکتر باشد"
+      "titleMax": "عنوان باید کمتر از ۱۰۰ کاراکتر باشد",
+      "step1SelectPlaceholder": "انتخاب دسته‌بندی"
     },
     "deleteDialog": {
       "title": "حذف تراکنش",
@@ -69,7 +70,8 @@
       "category": "دسته‌بندی:",
       "status": "وضعیت:",
       "active": "فعال",
-      "inactive": "غیرفعال"
+      "inactive": "غیرفعال",
+      "deleteSuccess": "تراکنش با موفقیت حذف شد!"
     },
     "editDialog": {
       "title": "ویرایش تراکنش",
@@ -82,7 +84,8 @@
       "active": "فعال",
       "inactive": "غیرفعال",
       "cancel": "انصراف",
-      "save": "ذخیره تغییرات"
+      "save": "ذخیره تغییرات",
+      "deleteSuccess": "تراکنش با موفقیت ویرایش شد"
     }
   }
 }
