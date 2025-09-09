@@ -70,7 +70,8 @@
       "category": "Category:",
       "status": "Status:",
       "active": "Active",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "deleteSuccess": "Transaction deleted successfully!"
     },
     "editDialog": {
       "title": "Edit Transaction",
@@ -83,7 +84,8 @@
       "active": "Active",
       "inactive": "Inactive",
       "cancel": "Cancel",
-      "save": "Save Changes"
+      "save": "Save Changes",
+      "deleteSuccess": "Transaction edited successfully"
     }
   }
 }

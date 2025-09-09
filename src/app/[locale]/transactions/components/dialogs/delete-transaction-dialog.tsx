@@ -14,6 +14,7 @@ import {
 import type { Transaction } from '@/types/transaction';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 
 interface DeleteTransactionDialogProps {
   transaction: Transaction | null;
@@ -31,6 +32,7 @@ export function DeleteTransactionDialog({
   const handleConfirmDelete = () => {
     if (!transaction) return;
     onDelete(transaction.id);
+    toast.success(t('deleteSuccess'));
   };
 
   if (!transaction) return null;
@@ -46,7 +48,6 @@ export function DeleteTransactionDialog({
         </DialogHeader>
         <div className="space-y-6">
           <Alert variant="destructive">
-            <AlertTriangle className="h-4 w-4" />
             <AlertDescription>
               {t('warningTitle')} {t('warningDesc')}
             </AlertDescription>
