@@ -161,7 +161,7 @@ export function TransactionList({ transactionsPromise }: TransactionListProps) {
         <div className="block md:hidden">
           {showTableOnMobile ? (
             <TransactionTableCard>
-              <div className="min-w-[600px] space-y-4">
+              <div className="min-w-[650px] space-y-4">
                 {tableHeader}
                 {renderTransactionRows('table')}
               </div>
@@ -173,7 +173,7 @@ export function TransactionList({ transactionsPromise }: TransactionListProps) {
         {/* Medium and up */}
         <div className="hidden md:block">
           <TransactionTableCard>
-            <div className="min-w-[600px] space-y-4">
+            <div className="min-w-[650px] space-y-4">
               {tableHeader}
               {renderTransactionRows('table')}
             </div>

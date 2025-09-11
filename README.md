@@ -1,8 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Audit
+
+Personal Audit is a financial tracking web application built with [Next.js](https://nextjs.org), supporting multiple languages (including English and Persian), responsive design, and modern UI components. It allows you to manage your transactions, categorize them, and view your financial history in a user-friendly interface.
+
+## Features
+
+- Add, edit, and delete transactions
+- Categorize and filter your financial records
+- Responsive and mobile-friendly design
+- Multi-language support (en, fa)
+- Modern UI with animations and accessibility
+
+## Live Demo
+
+Try the app online: [https://personal-audit.vercel.app/](https://personal-audit.vercel.app/)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
+
+Use your preferred package manager:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+### 2. Run the Development Server
 
 ```bash
 npm run dev
@@ -10,15 +36,30 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app will be available at [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To build the app for production:
+
+```bash
+npm run build
+npm start
+```
+
+### 4. Environment Variables
+
+If you need to configure environment variables, create a `.env.local` file in the root directory. (See Next.js documentation for more details.)
+
+## Project Structure
+
+- `src/app/` - Main application pages and layout
+- `src/components/` - Shared UI and custom components
+- `src/types/` - TypeScript types
+- `src/locales/` - Localization files (en, fa)
+- `public/` - Static assets
 
 ## Learn More
 
