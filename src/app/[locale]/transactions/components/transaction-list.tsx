@@ -31,15 +31,16 @@ function TransactionTableCard({
       <CardHeader>
         <CardTitle className="text-lg">{t('history')}</CardTitle>
       </CardHeader>
-      <CardContent>{children}</CardContent>
+      <CardContent className="overflow-x-auto scrollable-table-container">{children}</CardContent>
     </Card>
   );
 }
 
 export function TransactionList({ transactionsPromise }: TransactionListProps) {
   const t = useTranslations('transactions.list');
-  const [showTableOnMobile, setShowTableOnMobile] = useState(true);
   const initialTransactions = use(transactionsPromise);
+
+  const [showTableOnMobile, setShowTableOnMobile] = useState(false);
   const [transactions, setTransactions] =
     useState<Transaction[]>(initialTransactions);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);

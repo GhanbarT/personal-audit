@@ -121,3 +121,20 @@
     @apply bg-background text-foreground;
   }
 }
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* In globals.css or component CSS module */
+.scrollable-table-container {
+  position: relative;
+}
+
+.scrollable-table-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
